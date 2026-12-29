@@ -110,7 +110,19 @@ def create_pr(entry: dict) -> None:
     run(["git", "commit", "-q", "-m", title])
     run(["git", "push", "-u", "origin", branch])
     run(
-        ["gh", "pr", "create", "--title", title, "--body", body, "--assignee", "ari-show", "--label", "conference"]
+        [
+            "gh",
+            "pr",
+            "create",
+            "--title",
+            title,
+            "--body",
+            body,
+            "--assignee",
+            "ari-show",
+            "--label",
+            "conference",
+        ]
     )
 
 
