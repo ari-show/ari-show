@@ -12,11 +12,14 @@ version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
+    labels: ["dependencies", "github-actions"]
     schedule:
       interval: "weekly"
       day: "monday"
       time: "09:00"
       timezone: "Asia/Tokyo"
+    assignees: ["ari-show"]
+    reviewers: [""]
     cooldown:
       default-days: 7
     groups:
@@ -29,11 +32,14 @@ updates:
 
   - package-ecosystem: "uv"
     directory: "/scripts"
+    labels: ["dependecies", "uv"]
     schedule:
       interval: "weekly"
       day: "monday"
       time: "09:00"
       timezone: "Asia/Tokyo"
+    assignees: ["ari-show"]
+    reviewers: ["ari-show"]
     cooldown:
       default-days: 7
       semver-major-days: 14

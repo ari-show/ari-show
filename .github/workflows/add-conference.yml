@@ -12,6 +12,9 @@ name: Add conference
 #       "Allow GitHub Actions to create and approve pull requests" を有効にしておくこと。
 
 on:
+  pull_request:
+    paths:
+      - ".github/workflows/add-conference.yml"
   workflow_dispatch:
     inputs:
       name:
@@ -77,7 +80,7 @@ jobs:
         id: roles
         env:
           SPEAKER: ${{ inputs.role_speaker }}
-          CORE: ${{ inputs.role_core }}
+          CORE: ${{ github.event_name == 'pull_request' || inputs.role_core }}
           STAFF: ${{ inputs.role_staff }}
           NOC: ${{ inputs.role_noc }}
           ATTENDEE: ${{ inputs.role_attendee }}
@@ -97,9 +100,9 @@ jobs:
 
       - name: Add entry and rebuild README
         env:
-          IN_NAME: ${{ inputs.name }}
-          IN_URL: ${{ inputs.url }}
-          IN_DATE: ${{ inputs.date }}
+          IN_NAME: ${{ github.event_name == 'pull_request' && 'Workflow test conference' || inputs.name }}
+          IN_URL: ${{ github.event_name == 'pull_request' && 'https://example.com' || inputs.url }}
+          IN_DATE: ${{ github.event_name == 'pull_request' && '2099-01-01' || inputs.date }}
           IN_END: ${{ inputs.end }}
           IN_ROLES: ${{ steps.roles.outputs.roles }}
           IN_NOTE: ${{ inputs.note }}
@@ -109,6 +112,7 @@ jobs:
             --roles "$IN_ROLES" --note "$IN_NOTE"
 
       - name: Create pull request
+        if: github.event_name == 'workflow_dispatch'
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           branch: conference/${{ github.run_id }}
