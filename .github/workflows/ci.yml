@@ -12,7 +12,7 @@ on:
       - "scripts/**"
       - "data/**"
       - "README.md"
-      - ".github/workflows/ci.yml"
+      - ".github/workflows/**"
   push:
     branches: [main]
     paths:

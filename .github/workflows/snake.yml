@@ -1,6 +1,9 @@
 name: Generate contribution snake
 
 on:
+  pull_request:
+    paths:
+      - ".github/workflows/snake.yml"
   schedule:
     - cron: "0 0 * * *" # 毎日 09:00 JST
   workflow_dispatch:
@@ -25,6 +28,7 @@ jobs:
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
       - name: Push to output branch
+        if: github.event_name != 'pull_request'
         uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: output
